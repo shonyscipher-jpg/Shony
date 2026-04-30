@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Next Level |尖端科技材料</title>
+  <!-- Google Fonts & modern styling -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (Free Icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #111827;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* modern container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      padding: 1rem 0;
+      transition: all 0.2s ease;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #0B2B5E, #1E4A7A);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo span {
+      background: linear-gradient(135deg, #FF7A2F, #FF4D6D);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1f2937;
+      transition: color 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: #FF5A2A;
+    }
+
+    .btn-outline {
+      border: 1.5px solid #1E4A7A;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      background: transparent;
+      font-weight: 600;
+      transition: all 0.25s;
+    }
+
+    .btn-outline:hover {
+      background: #1E4A7A;
+      color: white !important;
+      border-color: #1E4A7A;
+    }
+
+    /* mobile menu */
+    .menu-icon {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #0B2B5E;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 5rem 0 4rem 0;
+      background: linear-gradient(145deg, #F9FAFE 0%, #F0F4FA 100%);
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-badge {
+      background: rgba(255, 90, 42, 0.12);
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #FF5A2A;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(115deg, #0B2B5E, #1A4B7A);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #4b5563;
+      max-width: 90%;
+      margin-bottom: 2rem;
+    }
+
+    .btn-primary {
+      background: #0B2B5E;
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(11, 43, 94, 0.2);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-primary:hover {
+      background: #FF5A2A;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(255, 90, 42, 0.25);
+    }
+
+    .hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      width: 480px;
+      filter: drop-shadow(0 20px 25px -12px rgba(0,0,0,0.15));
+    }
+
+    /* Section common */
+    section {
+      padding: 5rem 0;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 3rem;
+      letter-spacing: -0.01em;
+    }
+    .section-title span {
+      color: #FF5A2A;
+    }
+
+    /* Materials Grid (Products) */
+    .materials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2rem;
+    }
+
+    .material-card {
+      background: #ffffff;
+      border-radius: 2rem;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      border: 1px solid #eff3f8;
+      text-align: center;
+    }
+
+    .material-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.12);
+      border-color: transparent;
+    }
+
+    .card-icon {
+      font-size: 2.6rem;
+      background: #EFF5FF;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30px;
+      margin: 0 auto 1.5rem auto;
+      color: #1E4A7A;
+    }
+
+    .material-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+      font-weight: 700;
+    }
+
+    .material-card p {
+      color: #6c757d;
+      margin-bottom: 1.5rem;
+    }
+
+    .price {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #0B2B5E;
+      margin-bottom: 1rem;
+    }
+
+    .btn-card {
+      background: none;
+      border: 1px solid #cbd5e1;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-card:hover {
+      background: #0B2B5E;
+      color: white;
+      border-color: #0B2B5E;
+    }
+
+    /* Features Section (like tech materials value) */
+    .features {
+      background: #F9FCFE;
+    }
+    .features-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      justify-content: center;
+    }
+    .feature-item {
+      flex: 1 1 240px;
+      text-align: center;
+    }
+    .feature-icon {
+      font-size: 2.5rem;
+      background: white;
+      width: 80px;
+      height: 80px;
+      line-height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 1.2rem;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+      color: #FF5A2A;
+    }
+    .feature-item h4 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* About / Mosh-inspired quality */
+    .about-highlight {
+      background: linear-gradient(120deg, #0B2B5E 0%, #112B49 100%);
+      color: white;
+      border-radius: 2rem;
+      padding: 3rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .about-text {
+      flex: 2;
+    }
+    .about-text h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .about-text p {
+      opacity: 0.9;
+      max-width: 90%;
+    }
+    .about-stats {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    .stat {
+      font-weight: 800;
+      font-size: 1.8rem;
+    }
+    .btn-light {
+      background: white;
+      color: #0B2B5E;
+      padding: 0.8rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 700;
+      border: none;
+      margin-top: 1rem;
+      cursor: pointer;
+    }
+
+    /* newsletter / CTA */
+    .newsletter {
+      background: #F0F4FA;
+      text-align: center;
+      border-radius: 2rem;
+      margin: 1rem 0 3rem;
+    }
+    .newsletter-container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .newsletter h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    .form-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .form-group input {
+      flex: 1;
+      padding: 0.9rem 1.2rem;
+      border-radius: 60px;
+      border: 1px solid #ddd;
+      font-size: 1rem;
+      min-width: 200px;
+    }
+    .form-group button {
+      background: #0B2B5E;
+      border: none;
+      padding: 0 2rem;
+      border-radius: 60px;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    /* footer */
+    .footer {
+      background: #0a1c2c;
+      color: #cfdfed;
+      padding: 3rem 0 2rem;
+      margin-top: 2rem;
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .footer-col p {
+      max-width: 260px;
+      margin-top: 0.8rem;
+    }
+    .social-icons a {
+      color: white;
+      margin-right: 1rem;
+      font-size: 1.3rem;
+      transition: 0.2s;
+    }
+    .copyright {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid #2c3f4f;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 850px) {
+      .menu-icon {
+        display: block;
+      }
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 2rem;
+        box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        transition: 0.3s;
+        gap: 1.5rem;
+        z-index: 99;
+      }
+      .nav-links.active {
+        left: 0;
+      }
+      .hero-content h1 {
+        font-size: 2.3rem;
+      }
+      .hero-content p {
+        max-width: 100%;
+      }
+      .container {
+        padding: 0 24px;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-grid {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .about-highlight {
+        flex-direction: column;
+        text-align: center;
+      }
+      .about-text p {
+        max-width: 100%;
+      }
+      .about-stats {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-container">
+    <div class="logo">NEXT<span>LEVEL</span></div>
+    <div class="menu-icon" id="menuToggle">
+      <i class="fas fa-bars"></i>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#materials">Materials</a></li>
+      <li><a href="#features">Why Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#" id="quoteBtn" class="btn-outline">Get Quote</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-microchip"></i> Future-ready components</div>
+        <h1>Elevate your build <br>with <span>elite tech materials</span></h1>
+        <p>Graphene, advanced polymers, ultra-conductive alloys — everything your next-level project demands. Certified quality for engineers & innovators.</p>
+        <button class="btn-primary" id="exploreBtn">Explore collection <i class="fas fa-arrow-right"></i></button>
+      </div>
+      <div class="hero-image">
+        <img src="https://placehold.co/600x500/0B2B5E/white?text=Next+Level+Materials&font=montserrat" alt="Advanced materials hero">
+        <!-- using a modern placeholder but matches identity, can be replaced with any asset -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Materials (Products) -->
+  <section id="materials">
+    <div class="container">
+      <div class="section-title">Premium <span>tech materials</span>  •  industry grade</div>
+      <div class="materials-grid" id="materialsGrid">
+        <!-- Dynamic products from JS but also static fallback will be populated -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Features / why choose us -->
+  <section id="features" class="features">
+    <div class="container">
+      <div class="section-title">Engineered for <span>performance</span></div>
+      <div class="features-grid">
+        <div class="feature-item"><div class="feature-icon"><i class="fas fa-flask"></i></div><h4>R&D grade</h4><p>ISO 9001 certified, each batch traceable</p></div>
+        <div class="feature-item"><div class="feature-icon"><i class="fas fa-truck-fast"></i></div><h4>Global logistics</h4><p>Same‑day dispatch for stock items</p></div>
+        <div class="feature-item"><div class="feature-icon"><i class="fas fa-chart-line"></i></div><h4>Bulk pricing</h4><p>Volume discounts for industrial clients</p></div>
+        <div class="feature-item"><div class="feature-icon"><i class="fas fa-headset"></i></div><h4>24/7 tech support</h4><p>Materials engineers at your service</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About + Mosh-like company statement -->
+  <div class="container">
+    <div class="about-highlight">
+      <div class="about-text">
+        <h2>Beyond components — <br>materials science redefined</h2>
+        <p>Next Level partners with leading nanotech labs to supply innovative materials used in aerospace, quantum computing, and next-gen electronics. Our mission: empower creators with the finest raw tech resources.</p>
+        <div class="about-stats">
+          <div><span class="stat">500+</span><br>Projects powered</div>
+          <div><span class="stat">45+</span><br>Countries served</div>
+          <div><span class="stat">99.8%</span><br>Purity guarantee</div>
+        </div>
+        <button class="btn-light" id="learnMoreBtn">Discover our story <i class="fas fa-chevron-right"></i></button>
+      </div>
+      <div>
+        <i class="fas fa-microscope" style="font-size: 5rem; opacity: 0.3; color: white;"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Newsletter & Contact (modern CTA) -->
+  <section id="contact">
+    <div class="container newsletter">
+      <div class="newsletter-container" style="padding: 2.5rem 1.5rem;">
+        <h3>Stay ahead with <span style="color:#FF5A2A;">material innovations</span></h3>
+        <p>Get early access to new alloys, nanomaterial samples, and technical datasheets.</p>
+        <div class="form-group">
+          <input type="email" id="newsEmail" placeholder="Your work email">
+          <button id="subscribeBtn">Subscribe <i class="fas fa-paper-plane"></i></button>
+        </div>
+        <p id="formFeedback" style="margin-top: 1rem; font-size: 0.85rem;"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="logo" style="color: white; background: none; -webkit-background-clip: unset;">NEXT<span style="color:#FF7A2F;">LEVEL</span></div>
+        <p>Precision materials for tomorrow’s technology. Nano to macro, we deliver excellence.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul style="list-style: none; margin-top: 0.8rem;">
+          <li><a href="#materials" style="color:#cfdfed; text-decoration:none;">Materials</a></li>
+          <li><a href="#features" style="color:#cfdfed; text-decoration:none;">Features</a></li>
+          <li><a href="#" id="quoteFooter" style="color:#cfdfed; text-decoration:none;">Request Quote</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><i class="fas fa-envelope"></i> hello@nextlevel.tech</p>
+        <p><i class="fas fa-phone-alt"></i> +1 (800) 234-LEVEL</p>
+        <p><i class="fas fa-map-marker-alt"></i> San Francisco / Singapore</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>© 2025 Next Level Materials — Engineered by SHONYSCIPHER | All rights reserved. Innovate beyond.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---------- PRODUCT DATABASE (modern tech materials)
+  const materials = [
+    { id: 1, name: "Graphene Superfilm", description: "High-conductivity, 1-atom thick layer for flexible electronics.", price: "$149 / sheet", icon: "fa-bolt" },
+    { id: 2, name: "Carbon Nanotubes", description: "Ultra-light & strength 100x steel. Ideal for composites.", price: "$89 / gram", icon: "fa-charging-station" },
+    { id: 3, name: "Thermal Interface Metal", description: "Gallium-based liquid metal TIM, 80W/mK conductivity.", price: "$39 / syringe", icon: "fa-temperature-high" },
+    { id: 4, name: "Quantum Dot Powder", description: "Cadmium-free QDs for display & bio-imaging.", price: "$249 / vial", icon: "fa-atom" }
+  ];
+
+  function renderMaterials() {
+    const grid = document.getElementById('materialsGrid');
+    if(!grid) return;
+    grid.innerHTML = '';
+    materials.forEach(mat => {
+      const card = document.createElement('div');
+      card.className = 'material-card';
+      card.innerHTML = `
+        <div class="card-icon"><i class="fas ${mat.icon}"></i></div>
+        <h3>${mat.name}</h3>
+        <p>${mat.description}</p>
+        <div class="price">${mat.price}</div>
+        <button class="btn-card" data-id="${mat.id}">Request sample <i class="fas fa-flask"></i></button>
+      `;
+      grid.appendChild(card);
+    });
+    // attach event listeners to each sample button
+    document.querySelectorAll('.btn-card').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const productName = btn.closest('.material-card')?.querySelector('h3')?.innerText || 'product';
+        alert(`✨ Sample request for ${productName} received! Our specialist will contact you within 24h.`);
+      });
+    });
+  }
+
+  // mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  if(menuToggle) {
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  }
+  // close mobile menu on link click
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+    });
+  });
+
+  // smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if(targetId !== "#" && targetId !== "" && targetId !== "#home" && targetId !== "#materials" && targetId !== "#features" && targetId !== "#contact") return;
+      if(targetId && targetId !== "#") {
+        const targetElem = document.querySelector(targetId);
+        if(targetElem) {
+          e.preventDefault();
+          targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+
+  // explore button (hero)
+  const exploreBtn = document.getElementById('exploreBtn');
+  if(exploreBtn) {
+    exploreBtn.addEventListener('click', () => {
+      document.getElementById('materials').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  // quote btn (multiple)
+  function showQuoteAlert() {
+    alert("📦 Get a custom quote for bulk or specialized tech materials! Our team will respond within 2 hours.");
+  }
+  const quoteBtn = document.getElementById('quoteBtn');
+  const quoteFooter = document.getElementById('quoteFooter');
+  if(quoteBtn) quoteBtn.addEventListener('click', (e) => { e.preventDefault(); showQuoteAlert(); });
+  if(quoteFooter) quoteFooter.addEventListener('click', (e) => { e.preventDefault(); showQuoteAlert(); });
+
+  // learn more button
+  const learnBtn = document.getElementById('learnMoreBtn');
+  if(learnBtn) {
+    learnBtn.addEventListener('click', () => {
+      alert("Next Level: founded by engineers, trusted by SpaceX, Apple R&D, and MIT labs. We redefine material sourcing with 100% quality control. \n Visit our showroom or request a consultation.");
+    });
+  }
+
+  // Newsletter subscription with feedback
+  const subscribeBtn = document.getElementById('subscribeBtn');
+  const newsEmail = document.getElementById('newsEmail');
+  const formFeedback = document.getElementById('formFeedback');
+  if(subscribeBtn) {
+    subscribeBtn.addEventListener('click', () => {
+      const email = newsEmail.value.trim();
+      const emailPattern = /^[^\s@]+@([^\s@.,]+\.)+[^\s@.,]{2,}$/;
+      if(!email) {
+        formFeedback.innerText = "⚠️ Please enter a valid email address.";
+        formFeedback.style.color = "#e03a3a";
+      } else if(!emailPattern.test(email)) {
+        formFeedback.innerText = "❌ Invalid email format. Try again!";
+        formFeedback.style.color = "#e03a3a";
+      } else {
+        formFeedback.innerText = "✅ Subscribed! You'll get exclusive material updates & early access. Thank you.";
+        formFeedback.style.color = "#0B5E2E";
+        newsEmail.value = "";
+        // optional simulate newsletter storage
+        console.log(`Newsletter signup: ${email}`);
+        setTimeout(() => {
+          formFeedback.innerText = "";
+        }, 4000);
+      }
+    });
+  }
+
+  // dynamic year in footer?
+  document.querySelector('.copyright p').innerHTML = `© ${new Date().getFullYear()} Next Level Materials — Engineered by SHONYSCIPHER | All rights reserved. Innovate beyond.`;
+
+  // additional effect: intersection observer for cards subtle animation? optional.
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.material-card, .feature-item, .about-highlight').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'all 0.5s ease';
+    observer.observe(el);
+  });
+  // initial materials render
+  renderMaterials();
+
+  // minor fix for background images & mobile touch, plus navbar auto close
+  window.addEventListener('click', (e) => {
+    if(navLinks.classList.contains('active') && !navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+      navLinks.classList.remove('active');
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>RIC MA SHONYSCIPHER | Buloba Kampala</title>
+  <!-- Font Awesome 5 for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0a0f1e 0%, #1a1f2e 100%);
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      color: #e8edf2;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    /* subtle cyber grid overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(0, 255, 196, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 196, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      width: 100%;
+      background: rgba(18, 25, 45, 0.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(0, 255, 200, 0.25);
+      border-radius: 2.5rem;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 255, 200, 0.15), 0 0 30px rgba(0, 180, 216, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.4s;
+      text-align: center;
+    }
+
+    .card:hover {
+      box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 255, 200, 0.4), 0 0 50px rgba(0, 229, 255, 0.5);
+      transform: translateY(-4px);
+    }
+
+    .cipher-badge {
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      color: #00e5ff;
+      text-transform: uppercase;
+      background: rgba(0, 229, 255, 0.08);
+      display: inline-block;
+      padding: 0.3rem 1.2rem;
+      border-radius: 30px;
+      margin-bottom: 1.2rem;
+      border: 1px solid rgba(0, 255, 200, 0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    h1 {
+      font-size: 3.4rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      background: linear-gradient(to right, #a0f0ff, #00c8ff, #6ee7ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.4rem;
+      line-height: 1.2;
+      text-shadow: 0 0 15px rgba(0, 180, 255, 0.6);
+      word-break: break-word;
+    }
+
+    .sub-title {
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: #b4e4ff;
+      margin-bottom: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .sub-title i {
+      color: #00e5ff;
+      font-size: 1.1rem;
+    }
+
+    .location-tag {
+      background: rgba(0, 20, 40, 0.7);
+      border-radius: 2rem;
+      padding: 0.5rem 1.3rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid #2dd4bf;
+      color: #ccf5ff;
+      font-weight: 500;
+      backdrop-filter: blur(5px);
+      margin-bottom: 2rem;
+    }
+
+    .location-tag i {
+      color: #2dd4bf;
+    }
+
+    .divider {
+      height: 2px;
+      width: 80px;
+      background: linear-gradient(90deg, transparent, #00e5ff, #00c8ff, transparent);
+      margin: 1.8rem auto;
+      border-radius: 2px;
+    }
+
+    .contact-block {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 2rem;
+      padding: 1.8rem 1.2rem;
+      margin: 1.2rem 0 1rem;
+      border: 1px solid rgba(0, 255, 200, 0.3);
+      backdrop-filter: blur(8px);
+    }
+
+    .phone-number {
+      font-size: 2.6rem;
+      font-weight: 700;
+      background: linear-gradient(to right, #ffffff, #d6f0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 2px;
+      margin: 0.5rem 0 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .phone-number i {
+      background: none;
+      -webkit-text-fill-color: #00e5ff;
+      color: #00e5ff;
+      font-size: 2rem;
+    }
+
+    .call-now {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      background: rgba(0, 229, 255, 0.15);
+      border: 1px solid #00e5ff;
+      color: #e0f2fe;
+      padding: 0.9rem 2.2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(10px);
+      margin-top: 0.8rem;
+    }
+
+    .call-now:hover {
+      background: #00e5ff;
+      color: #0a0f1e;
+      border-color: #00e5ff;
+      box-shadow: 0 0 28px #00e5ff;
+      transform: scale(1.03);
+    }
+
+    .ricma-desc {
+      font-size: 1.1rem;
+      color: #bdd3e8;
+      max-width: 85%;
+      margin: 1.5rem auto 1rem;
+      font-style: italic;
+      border-left: 3px solid #00c8ff;
+      padding-left: 1.2rem;
+      text-align: left;
+      background: linear-gradient(90deg, rgba(0,200,255,0.08), transparent);
+    }
+
+    .footer-note {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: #8a9bb5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-note i {
+      color: #2dd4bf;
+    }
+
+    .glow-text {
+      text-shadow: 0 0 8px rgba(0, 229, 255, 0.7);
+    }
+
+    @media (max-width: 500px) {
+      .card {
+        padding: 2rem 1.2rem;
+      }
+      h1 {
+        font-size: 2.6rem;
+        letter-spacing: 2px;
+      }
+      .phone-number {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Cipher / codename feel -->
+    <div class="cipher-badge">
+      <i class="fas fa-fingerprint"></i> SHONYSCIPHER
+    </div>
+
+    <h1>RIC MA</h1>
+    
+    <div class="sub-title">
+      <i class="fas fa-shield-alt"></i> 
+      <span>CYPHER DOMINION</span>
+      <i class="fas fa-shield-alt"></i>
+    </div>
+
+    <!-- Buloba Kampala location highlight -->
+    <div class="location-tag">
+      <i class="fas fa-map-pin"></i> BULOBA, KAMPALA
+      <i class="fas fa-globe-africa"></i>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Contact section prominently -->
+    <div class="contact-block">
+      <div style="font-size: 1rem; text-transform: uppercase; letter-spacing: 3px; color: #9cc9ff; margin-bottom: 0.3rem;">
+        <i class="fas fa-satellite"></i> DIRECT LINE
+      </div>
+      
+      <div class="phone-number">
+        <i class="fas fa-phone-alt"></i> 
+        <span>0753597852</span>
+      </div>
+      
+      <a href="tel:+256753597852" class="call-now">
+        <i class="fas fa-headset"></i> CALL RIC MA NOW
+      </a>
+      <p style="margin-top: 0.8rem; font-size: 0.9rem; color: #9ab8d9;">
+        <i class="fas fa-clock"></i> Available · Buloba base
+      </p>
+    </div>
+
+    <!-- Quick description / tagline -->
+    <div class="ricma-desc">
+      <i class="fas fa-quote-left" style="color: #00e5ff; opacity: 0.7; margin-right: 5px;"></i>
+      Ric Ma SHONYSCIPHER — encrypted precision, local presence. Reach out directly in Buloba, Kampala.
+      <i class="fas fa-quote-right" style="color: #00e5ff; opacity: 0.7; margin-left: 5px;"></i>
+    </div>
+
+    <!-- Extra subtle cipher details -->
+    <div style="display: flex; justify-content: center; gap: 2rem; margin: 1.5rem 0 0.8rem; font-size: 0.85rem; color: #7f95b2;">
+      <span><i class="fas fa-lock" style="color: #2dd4bf;"></i> SECURE</span>
+      <span><i class="fas fa-bolt" style="color: #00e5ff;"></i> FAST</span>
+      <span><i class="fas fa-map-marked-alt" style="color: #2dd4bf;"></i> BULOBA</span>
+    </div>
+
+    <div class="footer-note">
+      <i class="fas fa-crown"></i> RIC MA SHONYSCIPHER <i class="fas fa-crown"></i>
+      <span style="margin:0 5px;">•</span>
+      <i class="fas fa-phone"></i> 0753597852
+    </div>
+    
+    <!-- tiny signature style -->
+    <div style="margin-top: 1rem; font-family: monospace; color: #3b4b62; font-size: 0.7rem; letter-spacing: 2px;">
+      [ CYPHER·NODE·KAMPALA ]
+    </div>
+  </div>
+</body>
+</html>
